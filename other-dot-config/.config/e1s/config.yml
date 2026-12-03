@@ -18,7 +18,7 @@ log-file: "/tmp/e1s.log"
 
 # Refresh rate: Specify the default refresh rate in seconds.
 # Set to -1 to disable auto-refresh.
-refresh: 10
+refresh: -1
 
 # Shell: Specify the interactive shell to use with ecs exec.
 #shell: "/bin/sh"
@@ -73,3 +73,22 @@ refresh: 10
 #   first %s = container runtime ID
 #   second %s = shell configuration option
 #ssm-custom-command: "sudo docker exec -it %s %s"
+
+# Containers of e1s-firelens ship their logs through FireLens, FireLens names
+# each stream <log_stream_prefix><container>-firelens-<taskId>.
+# Containers of e1s-task-definition-* match no entry and keep reading their
+# awslogs options.
+# read https://github.com/keidarcy/e1s/pull/513
+#cloudwatch-log-overrides:
+#  # the log router logs with awslogs to /aws/ecs/e1s as usual
+#  - family: "e1s-firelens"
+#    container: "log-router"
+#  # the worker ships to a group and a stream prefix of its own
+#  - family: "e1s-firelens"
+#    container: "worker"
+#    group: "/ecs/e1s/firelens-worker"
+#    stream: "worker/{container}-firelens-{taskId}"
+#  # every other container of e1s-firelens
+#  - family: "e1s-firelens"
+#    group: "/ecs/e1s/firelens"
+#    stream: "ecs/{container}-firelens-{taskId}"
