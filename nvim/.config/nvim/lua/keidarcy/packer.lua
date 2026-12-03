@@ -36,7 +36,7 @@ local function setup()
 
 		use({
 			"nvim-telescope/telescope.nvim",
-			tag = "0.1.4",
+			tag = "v0.2.0",
 			-- or                            , branch = '0.1.x',
 			requires = { { "nvim-lua/plenary.nvim" } },
 		})
@@ -115,7 +115,7 @@ local function setup()
 		})
 		use({ "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} })
 		use({
-			"norcalli/nvim-colorizer.lua",
+			"NvChad/nvim-colorizer.lua",
 			config = function()
 				require("colorizer").setup()
 			end,
